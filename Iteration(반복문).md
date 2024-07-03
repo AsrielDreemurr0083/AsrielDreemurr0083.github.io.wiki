@@ -18,3 +18,160 @@
             
             Console.WriteLine("전위 감소한 result 변수의 값 : " + result);
 
+전위 증감 연산자는 변수의 값을 증감시킨 후에 연산을 수행하고,
+후위 증감 연산자는 연산을 수행한 다음 변수의 값을 증감시킨다.
+
+후위 증감 연산자의 경우 변화되는 값을 나중에 가지고 오기 때문에
+추가적인 메모리가 필요하다.
+
+            int attack = 10;
+            int damage = 0;
+            
+            damage = attack++;
+            
+            Console.WriteLine("후위 증가한 damage 변수의 값 : " + damage);
+            
+            damage = attack--;
+            
+            Console.WriteLine("후위 감소한 damage 변수의 값 : " + damage);
+
+결과 : 
+
+            후위 증가한 damage 변수의 값 : 11
+            전위 증가한 damage 변수의 값 : 9
+
+### 4-2-1. for문
+***
+* 초기식을 연산하여 조건식의 결과에 따라 특정한 횟수만큼 반복하는 반복문이다.
+
+* for문의 경우 조건이 끝나는 형태와 반대로 초기식을 연산하게 되면 조건이 일치하지 않아 계속 반복적으로 실행되는 문제가 발생한다.
+
+            for(int i = 0; i < 5; i++)
+            {
+                Console.WriteLine("for Statement");
+            }
+
+결과 :
+
+            for Statement
+            for Statement
+            for Statement
+            for Statement
+            for Statement
+
+### 4-2-2. 2중 for문
+***
+            for(int i = 0; i < 3; i++)
+            {
+                for (int j = 0; j < 3; j++)
+                {
+                    Console.WriteLine("In For Statement");
+                }
+                Console.WriteLine("Out For Statement");
+            }
+
+결과 :
+
+            In For Statement
+            In For Statement
+            In For Statement
+            Out For Statement
+            In For Statement
+            In For Statement
+            In For Statement
+            Out For Statement
+            In For Statement
+            In For Statement
+            In For Statement
+            Out For Statement
+
+### 4-3. while문
+***
+* 특정 조건을 만족할 때까지 계속해서 주어진 명령문을 실행하는 반복문이다.
+
+* while문의 경우 위에서 아래로 실행되며, 아래에 있는 명령문의 실행이 다 끝나면, 다시 위에 있는 명령문으로 돌아가서 반복하는 구조다.
+
+            int count = 5;
+            
+            while(count > 0)
+            {
+                Console.WriteLine("count 변수의 값 : " + count);
+            
+                count--;
+            }
+
+결과 : 
+
+            5
+            4
+            3
+            2
+            1
+
+### 4-4. do-while문
+***
+* 조건과 상관없이 한 번의 작업을 수행한 다음 조건에 따라 명령문을 실행하는 반복문이다.
+
+            int data = 0;
+            
+            do
+            {
+                Console.WriteLine("Connect");
+            }
+            while (data == 1);
+
+### 4-5 continue문
+***
+* 해당하는 조건문만 실행하지 않고, 반복문은 이어서 실행하는 제어문이다.
+
+            for(int i = 1; i <=5; i++)
+            {
+                if(i == 3)
+                {
+                    continue;
+                }
+                Console.WriteLine(i + " ");
+            }
+
+결과 : 
+
+            1
+            2
+            4
+            5
+
+### 4-5. 단락 평가(Short-Circuit Evaluation)
+***
+* 첫 번째 값만으로 결과가 확실할 때 두 번째 값은 확인하지 않고 실행하는 방법이다.
+
+### 4-6. 자료형 변환
+***
+* 서로 다른 자료형을 가지고 있는 변수끼리 연산이 이루어질 때 기존에 지정했던 자료형을 다른 자료형으로 변환하는 과정
+
+### 4-7. 암묵적 형변환
+***
+* 서로 다른 자료형으로 연산이 이루어질 때 자료형의 크기가 큰 자료형으로 변환되는 과정이다.
+
+            int integer = 10;
+            float z = 6.5f;
+            
+            Console.WriteLine("integer 변수와 z 변수를 + 연산한 결과 : " + (integer + z));
+표현 범위가 작은 데이터에 표현 범위가 큰 데이터를 저장하게 되면암묵적으로 데이터 손실이 발생할 수 있다.
+
+            float fat = 5.75f;
+            int weight = fat;
+
+정수형에서 실수형으로 암묵적 형변환은 가능하지만, 실수형에서 정수형으로 암묵적 자료형 변환을 불가능하다.
+
+### 4-8. 명시적 형변환
+***
+* 연산이 이루어지기 전에 사용자가 직접 자료형을 변환하는 과정이다.
+
+            int health = 10;
+            int armor = 3;
+            
+            float rate = (float)health / armor;
+            
+            Console.WriteLine("rate 변수의 값 : " + rate);
+
+정수형 변수끼리 연산을 수행하게 되면 정수의 결과 값만 가질 수 있다.
